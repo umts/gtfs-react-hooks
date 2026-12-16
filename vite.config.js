@@ -10,7 +10,7 @@ export default defineConfig({
       formats: ["es"],
     },
     rollupOptions: {
-      external: ["@tanstack/react-query", "react"],
+      external: ["gtfs-realtime-bindings", "react"],
     },
   },
   test: {
