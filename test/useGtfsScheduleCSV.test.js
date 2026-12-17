@@ -37,7 +37,7 @@ describe("useGtfsScheduleCsv", () => {
 
     await vi.advanceTimersByTimeAsync(1000);
 
-    await vi.waitFor(() => expect(result.current.isError).toBe(true));
+    await vi.waitFor(() => expect(result.current.failureCount).toBeGreaterThan(0));
     expect(result.current.data).toEqual(parsedFile.routes);
   });
 
@@ -67,7 +67,7 @@ describe("useGtfsScheduleCsv", () => {
     // create a problem and wait for the next regular refresh
     await vi.advanceTimersByTimeAsync(5000);
 
-    await vi.waitFor(() => expect(result.current.isError).toBe(true));
+    await vi.waitFor(() => expect(result.current.failureCount).toBeGreaterThan(0));
     expect(result.current.data).toEqual(parsedFile.routes);
     expect(fetchMock).toHaveBeenCalledTimes(2);
 

@@ -38,7 +38,7 @@ describe("useGtfsRealtime", () => {
 
     await vi.advanceTimersByTimeAsync(1000);
 
-    await vi.waitFor(() => expect(result.current.isError).toBe(true));
+    await vi.waitFor(() => expect(result.current.failureCount).toBeGreaterThan(0));
     expect(result.current.data.toJSON()).toEqual(parsedRealtime);
   });
 
@@ -72,7 +72,7 @@ describe("useGtfsRealtime", () => {
     // create a problem and wait for the next regular refresh
     await vi.advanceTimersByTimeAsync(5000);
 
-    await vi.waitFor(() => expect(result.current.isError).toBe(true));
+    await vi.waitFor(() => expect(result.current.failureCount).toBeGreaterThan(0));
     expect(result.current.data.toJSON()).toEqual(parsedRealtime);
     expect(fetchMock).toHaveBeenCalledTimes(2);
 

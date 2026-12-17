@@ -108,7 +108,7 @@ describe("useGtfsQuery", () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(5000);
     });
-    await vi.waitFor(() => expect(result.current.isError).toBe(true));
+    await vi.waitFor(() => expect(result.current.failureCount).toBeGreaterThan(0));
     expect(result.current.data).toBe("initial");
     await vi.advanceTimersByTimeAsync(1000);
     await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
@@ -138,7 +138,7 @@ describe("useGtfsQuery", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
     await vi.advanceTimersByTimeAsync(5000);
-    await vi.waitFor(() => expect(result.current.isError).toBe(true));
+    await vi.waitFor(() => expect(result.current.failureCount).toBeGreaterThan(0));
     expect(result.current.data).toBe("data");
     expect(fetchMock).toHaveBeenCalledTimes(2);
 

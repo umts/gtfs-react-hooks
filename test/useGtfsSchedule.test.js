@@ -37,7 +37,7 @@ describe("useGtfsSchedule", () => {
 
     await vi.advanceTimersByTimeAsync(1000);
 
-    await vi.waitFor(() => expect(result.current.isError).toBe(true));
+    await vi.waitFor(() => expect(result.current.failureCount).toBeGreaterThan(0));
     expect(result.current.data).toEqual(parsedSchedule);
   });
 
@@ -68,7 +68,7 @@ describe("useGtfsSchedule", () => {
     // create a problem and wait for the next regular refresh
     await vi.advanceTimersByTimeAsync(5000);
 
-    await vi.waitFor(() => expect(result.current.isError).toBe(true));
+    await vi.waitFor(() => expect(result.current.failureCount).toBeGreaterThan(0));
     expect(result.current.data).toEqual(parsedSchedule);
     expect(fetchMock).toHaveBeenCalledTimes(2);
 
