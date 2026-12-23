@@ -39,6 +39,7 @@
     "vitest": "*"
   },
   "peerDependencies": {
+    "@tanstack/react-query": "^5.108.7",
     "gtfs-realtime-bindings": "1.* || 2.* || 3.*",
     "react": "19.*"
   },
