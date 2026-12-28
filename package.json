@@ -21,7 +21,8 @@
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "lint": "oxlint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepare": "npm run build"
   },
   "devDependencies": {
     "@testing-library/react": "*",
@@ -39,6 +40,7 @@
     "vitest": "*"
   },
   "peerDependencies": {
+    "@tanstack/react-query": "5.*",
     "gtfs-realtime-bindings": "1.* || 2.* || 3.*",
     "react": "19.*"
   },
